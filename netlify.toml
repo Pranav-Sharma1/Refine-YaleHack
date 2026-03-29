@@ -1,0 +1,7 @@
+# Public marketing site — deploy https://refine.green (or any host) from this repo.
+[build]
+  command = "npm run build:site"
+  publish = "site-dist"
+
+[build.environment]
+  NODE_VERSION = "20"

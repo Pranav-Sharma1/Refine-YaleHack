@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "EcoPrompt",
+  "description": "Grammarly for Green AI Prompting — optimize prompts on ChatGPT to save tokens, cost, and carbon.",
+  "version": "1.0.0",
+  "permissions": ["storage", "activeTab", "scripting", "alarms"],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://*.chatgpt.com/*",
+    "*://gemini.google.com/*",
+    "*://claude.ai/*",
+    "*://*.claude.ai/*",
+    "*://www.perplexity.ai/*",
+    "*://*.perplexity.ai/*",
+    "https://api.carbonintensity.org.uk/*",
+    "https://api.ecologits.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "EcoPrompt Dashboard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://*.chatgpt.com/*",
+        "*://gemini.google.com/*",
+        "*://claude.ai/*",
+        "*://*.claude.ai/*",
+        "*://www.perplexity.ai/*",
+        "*://*.perplexity.ai/*"
+      ],
+      "js": ["src/content/index.tsx"],
+      "run_at": "document_idle"
+    }
+  ]
+}
